@@ -1,8 +1,24 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Admin Preview — NOKOS STORE</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="logo" href="index.html"><b>N</b> NOKOS<span>STORE</span></a><nav><a href="index.html">Lihat toko</a></nav><span class="admin-link">ADMIN PREVIEW</span></header>
-<main class="admin-main"><div class="eyebrow">CONTROL CENTER · DEMO</div><h1>Dashboard <em>admin</em></h1><p class="muted">Pratinjau antarmuka pengelolaan. Ini belum login admin sungguhan dan tidak menyimpan perubahan.</p>
-<div class="admin-alert"><b>Mode pratinjau</b><span>Jangan gunakan halaman ini untuk mengelola data pelanggan. Autentikasi, database, dan otorisasi server wajib dibuat sebelum dashboard dipakai sungguhan.</span></div>
-<div class="summary-grid"><article><small>Produk katalog</small><b>3</b><span>Data contoh</span></article><article><small>Pesanan</small><b>—</b><span>Belum terhubung</span></article><article><small>Pembayaran QRIS</small><b>OFF</b><span>Menunggu merchant</span></article><article><small>Provider API</small><b>OFF</b><span>Belum dipilih</span></article></div>
-<section class="admin-box"><div class="box-title"><div><small>KATALOG</small><h2>Produk contoh</h2></div><span class="pill">READ ONLY</span></div><div id="admin-products" class="admin-products"></div></section>
-<section class="admin-box"><small>INTEGRASI</small><h2>Checklist sebelum toko aktif</h2><ul class="checklist"><li><span>Provider nomor resmi dan kontrak penggunaan</span><b>Belum</b></li><li><span>API provider dan dokumentasi teknis</span><b>Belum</b></li><li><span>Akun merchant QRIS disetujui</span><b>Belum</b></li><li><span>Backend aman, database, dan login admin</span><b>Belum</b></li><li><span>Webhook pembayaran dan pengujian pesanan</span><b>Belum</b></li><li><span>Syarat layanan dan kebijakan privasi</span><b>Belum</b></li></ul></section>
-<a class="btn secondary" href="index.html">← Kembali ke toko</a></main><footer><a class="logo" href="index.html"><b>N</b> NOKOS<span>STORE</span></a><small>Admin preview — bukan panel produksi.</small></footer><script src="products.js"></script><script>document.getElementById('admin-products').innerHTML=(window.NOKOS_PRODUCTS||[]).map(p=>`<div class="admin-row"><div><b>${p.name}</b><small>${p.region} · ${p.category}</small></div><span>${p.status}</span><strong>—</strong></div>`).join('');</script></body></html>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Admin NOKOS STORE</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<header class="top"><a class="logo" href="index.html"><b>N</b> NOKOS<span>STORE</span></a><nav><a href="index.html">Lihat toko</a></nav><span class="admin-link">ADMIN · PROTOTIPE</span></header>
+<main class="admin-main">
+<div class="eyebrow">CONTROL CENTER</div><h1>Kelola <em>katalog</em></h1>
+<p class="muted">Kamu bisa menambah, mengubah, dan menghapus data contoh dari browser ini. Data disimpan di penyimpanan lokal perangkat ini saja—belum tersinkron ke pelanggan atau perangkat lain.</p>
+<div class="admin-alert"><b>Mode prototipe</b><span>Jangan masukkan data pelanggan, rahasia provider, atau kredensial pembayaran. Login admin dan database server belum tersedia.</span></div>
+<section class="admin-box">
+ <div class="box-title"><div><small>FORM PRODUK</small><h2 id="form-title">Tambah produk</h2></div><span class="pill">EDIT KATALOG</span></div>
+ <form id="product-form" class="editor">
+  <input type="hidden" id="product-id">
+  <label>Nama produk<input id="name" required maxlength="70" placeholder="Contoh: Nomor Indonesia"></label>
+  <div class="form-grid"><label>Negara<select id="region"><option>Indonesia</option><option>Internasional</option></select></label><label>Kategori<input id="category" required maxlength="50" placeholder="Nomor lokal"></label></div>
+  <div class="form-grid"><label>Harga jual (Rp)<input id="price" type="number" min="0" step="1" placeholder="Kosongkan jika belum ada"></label><label>Status<select id="status"><option>Menunggu provider</option><option>Aktif</option><option>Stok habis</option><option>Nonaktif</option></select></label></div>
+  <label>Deskripsi<textarea id="description" rows="3" maxlength="240" placeholder="Keterangan produk"></textarea></label>
+  <div class="form-actions"><button class="btn primary" type="submit" id="save-btn">Simpan produk</button><button class="btn secondary" type="button" id="reset-btn">Kosongkan</button></div>
+  <p id="message" class="form-message" role="status"></p>
+ </form>
+</section>
+<section class="admin-box"><div class="box-title"><div><small>DAFTAR PRODUK</small><h2>Produk tersimpan</h2></div><button class="btn secondary compact" id="restore-btn" type="button">Pulihkan contoh</button></div><div id="product-list" class="admin-products"></div></section>
+<section class="admin-box"><small>STATUS SISTEM</small><h2>Yang belum aktif</h2><ul class="checklist"><li><span>Login admin aman</span><b>Belum</b></li><li><span>Database online untuk semua pengunjung</span><b>Belum</b></li><li><span>Payment gateway QRIS + webhook</span><b>Belum</b></li><li><span>Provider resmi + API</span><b>Belum</b></li></ul></section>
+<a class="btn secondary" href="index.html">← Kembali ke toko</a>
+</main><footer><a class="logo" href="index.html"><b>N</b> NOKOS<span>STORE</span></a><small>Admin prototipe — penyimpanan lokal perangkat.</small></footer><script src="admin.js"></script></body></html>
